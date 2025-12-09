@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Symptom Checker</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <style>
+    /* tiny modal styles (kept inside HTML so no extra CSS edits) */
+    .modal-backdrop { position: fixed; inset:0;background:rgba(0,0,0,0.35);display:none;align-items:center;justify-content:center;z-index:40; }
+    .modal { background:#fff;border-radius:10px;max-width:420px;width:100%;padding:18px;box-shadow:0 8px 30px rgba(0,0,0,0.12) }
+    .modal h3{margin:0 0 8px 0}
+    .modal .field{margin:8px 0}
+    .modal input, .modal textarea{width:100%;padding:8px;border:1px solid #e6e9ef;border-radius:6px}
+    .modal .row{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+    .hidden{display:none}
+    .small{padding:6px 10px;border-radius:8px;border:none;background:#efefef;cursor:pointer}
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px">
+      <div>
+        <h1>Healthcare Symptom Checker</h1>
+        <p class="subtitle">Educational tool — not a medical diagnosis.</p>
+      </div>
+
+      <div id="authBar" style="text-align:right">
+        <span id="userLabel" style="display:inline-block;margin-right:12px;color:#374151"></span>
+        <button id="openLogin" class="small">Login</button>
+        <button id="openRegister" class="small">Register</button>
+        <button id="logoutBtn" class="small hidden">Logout</button>
+      </div>
+    </header>
+
+    <section class="card input-card">
+      <label for="symptoms">Enter symptoms (brief):</label>
+      <textarea id="symptoms" placeholder="e.g. fever, headache, mild cough" rows="4"></textarea>
+      <div class="row" style="margin-top:12px">
+        <button id="checkBtn">Check Symptoms</button>
+        <div id="loader" class="loader hidden" aria-hidden="true"></div>
+      </div>
+      <p class="hint">Tip: include severity words if present (e.g. "chest pain", "shortness of breath").</p>
+    </section>
+
+    <section class="card result-card hidden" id="resultCard" role="status" aria-live="polite" data-state="idle">
+      <h2>Results</h2>
+      <div id="conditions" class="result-section" aria-atomic="true"></div>
+      <div id="steps" class="result-section" aria-atomic="true"></div>
+      <div id="disclaimer" class="disclaimer" role="note" aria-atomic="true"></div>
+    </section>
+
+    <section class="card history-card">
+      <h3>Recent queries (local)</h3>
+      <ul id="historyList"></ul>
+      <button id="clearHistory" class="small">Clear History</button>
+    </section>
+
+    <footer>
+      <small>Built for Unthinkable Solutions — educational only.</small>
+    </footer>
+  </main>
+
+  <!-- Login/Register modal -->
+  <div id="modalBackdrop" class="modal-backdrop">
+    <div class="modal" role="dialog" aria-modal="true" id="authModal">
+      <h3 id="modalTitle">Login</h3>
+
+      <div class="field">
+        <label>Username (email)</label>
+        <input type="text" id="authUsername" placeholder="you@example.com" />
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="authPassword" placeholder="choose a password" />
+      </div>
+      <div class="field" id="extraFields" style="display:none">
+        <label>Name (optional)</label>
+        <input type="text" id="authName" placeholder="Full name" />
+      </div>
+
+      <div class="row">
+        <button id="closeModal" class="small">Cancel</button>
+        <button id="authSubmit" class="small">Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
